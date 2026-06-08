@@ -208,20 +208,20 @@ function App() {
           {/* Dashboard View */}
           {view === 'dashboard' && (
             <div>
-              <h2 className="mb-4">ইনস্টিটিউট ওভারভিউ</h2>
+              <h2 className="mb-4">Institute Overview</h2>
               <div className="row mb-4">
-                <div className="col-md-3"><div className="card bg-primary text-white p-3 shadow-sm"><h5>মোট ভিজিটর</h5><h3>{summary.total_visitors} জন</h3></div></div>
-                <div className="col-md-3"><div className="card bg-warning text-dark p-3 shadow-sm"><h5>আগ্রহী ভিজিটর</h5><h3>{summary.interested} জন</h3></div></div>
-                <div className="col-md-3"><div className="card bg-success text-white p-3 shadow-sm"><h5>ভর্তি হয়েছে (Converted)</h5><h3>{summary.converted} জন</h3></div></div>
-                <div className="col-md-3"><div className="card bg-info text-white p-3 shadow-sm"><h5>অ্যাক্টিভ স্টুডেন্ট</h5><h3>{summary.active_students} জন</h3></div></div>
+                <div className="col-md-3"><div className="card bg-primary text-white p-3 shadow-sm"><h5>Total Visitors</h5><h3>{summary.total_visitors} </h3></div></div>
+                <div className="col-md-3"><div className="card bg-warning text-dark p-3 shadow-sm"><h5>Interested Visitors</h5><h3>{summary.interested} </h3></div></div>
+                <div className="col-md-3"><div className="card bg-success text-white p-3 shadow-sm"><h5>Enrolled Students</h5><h3>{summary.converted} </h3></div></div>
+                <div className="col-md-3"><div className="card bg-info text-white p-3 shadow-sm"><h5>Active Students</h5><h3>{summary.active_students} </h3></div></div>
               </div>
 
-              <h4 className="mb-3 text-secondary border-bottom pb-2 mt-5">📊 কোর্স ভিত্তিক স্টুডেন্ট পরিসংখ্যান</h4>
+              <h4 className="mb-3 text-secondary border-bottom pb-2 mt-5">📊 Course-based student statistics</h4>
               <div className="row">
-                <div className="col-md-3"><div className="card bg-white border-left border-primary p-3 shadow-sm" style={{borderLeft: '5px solid #0d6efd'}}><h6>Offline Paid Course</h6><h3 className="text-primary">{summary.offline_paid} জন</h3></div></div>
-                <div className="col-md-3"><div className="card bg-white border-left border-success p-3 shadow-sm" style={{borderLeft: '5px solid #198754'}}><h6>Offline Free Course</h6><h3 className="text-success">{summary.offline_free} জন</h3></div></div>
-                <div className="col-md-3"><div className="card bg-white border-left border-warning p-3 shadow-sm" style={{borderLeft: '5px solid #ffc107'}}><h6>Online Paid Course</h6><h3 className="text-warning">{summary.online_paid} জন</h3></div></div>
-                <div className="col-md-3"><div className="card bg-white border-left border-info p-3 shadow-sm" style={{borderLeft: '5px solid #0dcaf0'}}><h6>Online Free Course</h6><h3 className="text-info">{summary.online_free} জন</h3></div></div>
+                <div className="col-md-3"><div className="card bg-white border-left border-primary p-3 shadow-sm" style={{borderLeft: '5px solid #0d6efd'}}><h6>Offline Paid Course</h6><h3 className="text-primary">{summary.offline_paid} Persons</h3></div></div>
+                <div className="col-md-3"><div className="card bg-white border-left border-success p-3 shadow-sm" style={{borderLeft: '5px solid #198754'}}><h6>Offline Free Course</h6><h3 className="text-success">{summary.offline_free} Persons</h3></div></div>
+                <div className="col-md-3"><div className="card bg-white border-left border-warning p-3 shadow-sm" style={{borderLeft: '5px solid #ffc107'}}><h6>Online Paid Course</h6><h3 className="text-warning">{summary.online_paid} Persons</h3></div></div>
+                <div className="col-md-3"><div className="card bg-white border-left border-info p-3 shadow-sm" style={{borderLeft: '5px solid #0dcaf0'}}><h6>Online Free Course</h6><h3 className="text-info">{summary.online_free} Persons</h3></div></div>
               </div>
             </div>
           )}
@@ -253,7 +253,7 @@ function App() {
           {/* Convert to Student Section */}
           {view === 'convertStudent' && (
             <div>
-              <h2 className="mb-4">ভিজিটর থেকে স্টুডেন্ট কনভার্সন</h2>
+              <h2 className="mb-4">Visitor to Student Conversion</h2>
               {!selectedVisitor ? (
                 <div className="card p-3 shadow-sm">
                   <div className="mb-3 mx-1">
@@ -297,7 +297,7 @@ function App() {
                     {/* 3. পেইড কোর্স সিলেক্ট করা হলে কিস্তি বা ইন্সটলমেন্ট যোগ করার ডাইনামিক ইন্টারফেস */}
                     {conversionData.course_type === 'Paid' && (
                       <div className="mt-3 p-3 bg-white border rounded shadow-sm">
-                        <h5 className="text-primary fw-bold mb-3">💰 পেমেন্ট ও ইন্সটলমেন্ট প্ল্যান</h5>
+                        <h5 className="text-primary fw-bold mb-3">💰 Payment and Installment Plans</h5>
                         <div className="row">
                           <div className="col-md-6 mb-3"><label className="form-label fw-bold">মোট কোর্স ফি</label><input type="number" className="form-control border-primary" placeholder="৳ মোট টাকা" value={conversionData.course_price} onChange={(e) => setConversionData({...conversionData, course_price: e.target.value})} /></div>
                           <div className="col-md-6 mb-3"><label className="form-label fw-bold">আজকের নগদ পেমেন্ট</label><input type="number" className="form-control border-success" placeholder="৳ আজ জমা" value={conversionData.today_payment} onChange={(e) => setConversionData({...conversionData, today_payment: e.target.value})} /></div>
@@ -305,7 +305,7 @@ function App() {
 
                         <div className="d-flex justify-content-between align-items-center mt-2 mb-2">
                           <span className="small text-muted">বাকি টাকা পরিশোধের জন্য কিস্তি প্ল্যান তৈরি করুন:</span>
-                          <button type="button" className="btn btn-sm btn-outline-primary" onClick={addInstallmentField}>＋ পরবর্তী কিস্তি যোগ করুন</button>
+                          <button type="button" className="btn btn-sm btn-outline-primary" onClick={addInstallmentField}>＋ Add Installment</button>
                         </div>
 
                         {installments.map((installment, index) => (
