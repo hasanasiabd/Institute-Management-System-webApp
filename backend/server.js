@@ -3,10 +3,22 @@ const mysql = require('mysql2');
 const cors = require('cors');
 const axios = require('axios'); // স্পেস টেল এপিআই কল করার জন্য axios প্রয়োজন
 require('dotenv').config();
+const cloudinary = require('cloudinary').v2; // 👈 ১. ক্লাউডিনারি রিকোয়ার করুন
+require('dotenv').config();
 
 const app = express();
+
+// 👈 ২. মিডলওয়্যারগুলো এখানে সেট করুন (সব API-র উপরে)
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '10mb' })); 
+app.use(express.urlencoded({ limit: '10mb', extended: true }));
+
+// 👈 ৩. ক্লাউডিনারি কনফিগারেশন (dotenv এর পরে)
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET
+});
 
 // ডেটাবেজ কানেকশন
 const db = mysql.createConnection({
@@ -471,3 +483,4 @@ app.get('/api/sms/logs', (req, res) => {
 });
 
 app.listen(5000, () => console.log('Server is running on port 5000 with SpaceTel SMS Integration.'));
+
